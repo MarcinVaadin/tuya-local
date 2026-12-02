@@ -5,7 +5,8 @@ products:
     model: EGI Inverter Heater
 entities:
   - entity: climate
-    translation_only_key: heater
+    name: Heater
+    icon: mdi:radiator
     dps:
       - id: 1
         type: boolean
@@ -35,14 +36,16 @@ entities:
 
   # Features
   - entity: lock
-    translation_key: child_lock
+    name: Child lock
+    icon: mdi:lock
     category: config
     dps:
       - id: 7
         type: boolean
         name: lock
   - entity: switch
-    translation_key: window
+    name: Window
+    icon: mdi:window-open
     dps:
       - id: 103
         name: switch
@@ -50,35 +53,41 @@ entities:
 
   # Presets: Eco, Comfort, Anti-Frost, Manual
   - entity: switch
-    translation_key: eco
+    name: Eco
+    icon: mdi:leaf
     dps:
       - id: 6
         type: boolean
         name: switch
   - entity: switch
-    translation_key: comfort
+    name: Comfort
+    icon: mdi:home-thermometer
     dps:
       - id: 104
         type: boolean
         name: switch
   - entity: switch
-    translation_key: anti_frost
+    name: Anti Frost
+    icon: mdi:snowflake
     dps:
       - id: 105
         type: boolean
         name: switch
   - entity: switch
-    translation_key: manual
+    name: Manual
+    icon: mdi:hand-back-right
     dps:
       - id: 106
         type: boolean
         name: switch
 
   - entity: number
-    translation_key: manual_mode
+    name: Manual Power
+    icon: mdi:thermometer
+    value: 5
     dps:
       - id: 101
-        name: number
+        name: value
         type: integer
         range:
           min: 1
@@ -86,32 +95,35 @@ entities:
 
   # Settings
   - entity: switch
-    translation_key: mute
+    name: Mute
+    icon: mdi:volume-off
     category: config
     dps:
       - id: 102
         name: switch
         type: boolean
-  - entity: light
-    translation_key: light
+  - entity: switch
+    name: Light
     category: config
     dps:
       - id: 10
         name: switch
         type: boolean
   - entity: switch
-    translation_key: half_power
+    name: Half Power
+    icon: mdi:flash
     category: config
     dps:
       - id: 108
         name: switch
         type: boolean
   - entity: select
-    translation_key: timer
+    name: Timer
+    icon: mdi:timer-outline
     category: config
     dps:
       - id: 107
-        name: select
+        name: option
         type: string
         mapping:
           - dps_val: 'OFF'
