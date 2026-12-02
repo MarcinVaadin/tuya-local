@@ -2,7 +2,7 @@ name: Inverter Heater
 products:
   - id: 5fqwlteavibxba40
     manufacturer: Warmtec
-    model: Inverter Heater
+    model: EGI Inverter Heater
 entities:
   - entity: climate
     translation_only_key: heater
@@ -23,7 +23,7 @@ entities:
         range:
           min: 6
           max: 31
-  
+
   # ?????
   - entity: number
     hidden: true
@@ -31,7 +31,7 @@ entities:
       - id: 21
         name: number
         type: integer
-  
+
   # Features
   - entity: lock
     translation_key: child_lock
@@ -46,7 +46,7 @@ entities:
       - id: 103
         name: switch
         type: boolean
-  
+
   # Presets: Eco, Comfort, Anti-Frost, Manual
   - entity: switch
     translation_key: eco
@@ -72,7 +72,7 @@ entities:
       - id: 106
         type: boolean
         name: switch
-  
+
   - entity: number
     translation_key: manual_mode
     dps:
@@ -81,7 +81,7 @@ entities:
         type: integer
         minimum: 1
         maximum: 10
-  
+
   # Settings
   - entity: switch
     translation_key: mute
