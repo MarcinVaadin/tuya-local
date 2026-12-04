@@ -1,0 +1,86 @@
+name: Towel Rail Heater
+products:
+  - id: qrsyamzijbw7iczs
+    manufacturer: Linbox
+    model: LBH-63A Towel Rail
+entities:
+  - entity: climate
+    name: Heater
+    icon: mdi:radiator
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: true
+            value: heat
+          - dps_val: false
+            value: "off"
+      - id: 2
+        name: temperature
+        type: integer
+        precision: 0
+        unit: "C"
+        range:
+          min: 1
+          max: 37
+      - id: 4
+        name: preset_mode
+        type: string
+        mapping:
+          - dps_val: 'r'
+            value: 'Room'
+          - dps_val: 't'
+            value: 'Towel'
+      - id: 3
+        name: current_temperature
+        type: integer
+      - id: 12 # not 100% sure
+        name: min_temperature
+        type: integer
+      - id: 106 # note 100% sure
+        name: max_temperature
+        type: integer
+
+  # Sensors
+  - entity: binary_sensor
+    name: Heating
+    icon: mdi:radiator
+    dps:
+      - id: 101
+        type: boolean
+        name: sensor
+  - entity: sensor
+    class: temperature
+    name: Towel Temperature
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: C
+        class: measurement
+
+  # ?????
+  - entity: binary_sensor
+    hidden: true
+    dps:
+      - id: 104 # no idea
+        name: internal_value
+        type: boolean
+        hidden: true
+
+  # Presets: Eco, Comfort, Anti-Frost, Manual
+  - entity: switch
+    name: Eco
+    icon: mdi:leaf
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Anti Frost
+    icon: mdi:snowflake
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
